@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS 綜合實作練習（第 1～4 題彙整）</title>
+  <style>
+    /* 全域基本設定 */
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Microsoft JhengHei", Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f8f9fa;
+      color: #333333;
+      line-height: 1.6;
+    }
+
+    /* =========================================
+       第 1 題：Header 漸層與高對比文字
+       ========================================= */
+    header {
+      background: linear-gradient(135deg, #1e3c72, #2a5298);
+      color: #ffffff;
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    header h1 {
+      margin: 0 0 10px 0;
+      font-size: 2rem;
+    }
+
+    header p {
+      margin: 0;
+      opacity: 0.9;
+    }
+
+    /* 主內容區塊容器 */
+    main {
+      max-width: 1024px;
+      margin: 30px auto;
+      padding: 0 20px;
+    }
+
+    section {
+      margin-bottom: 50px;
+    }
+
+    h2 {
+      border-left: 5px solid #2a5298;
+      padding-left: 12px;
+      margin-bottom: 20px;
+      color: #1e3c72;
+    }
+
+    /* =========================================
+       第 1 題：活動場次表（框線合併、th 背景色）
+       ========================================= */
+    table {
+      width: 100%;
+      border-collapse: collapse; /* 合併表格框線 */
+      background-color: #ffffff;
+    }
+
+    th, td {
+      border: 1px solid #cccccc;
+      padding: 12px 15px;
+      text-align: left;
+    }
+
+    th {
+      background-color: #e3ecf8; /* 表頭背景色 */
+      color: #1e3c72;
+      font-weight: bold;
+    }
+
+    /* =========================================
+       第 2 題：三欄作品展示（等寬三欄 + 間距）
+       ========================================= */
+    .card-container {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr); /* 寬螢幕等寬三欄 */
+      gap: 20px; /* 三個區塊之間的可見間距 */
+    }
+
+    /* =========================================
+       第 3 題：互動卡片（位移縮放 + 雙向平滑轉場）
+       ========================================= */
+    .card {
+      background-color: #ffffff;
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+      padding: 20px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+      /* 轉場設定寫在原始元素上，確保移入與移開都平滑 */
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-8px) scale(1.02); /* 滑鼠移入時向上位移並微幅放大 */
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.12);
+    }
+
+    .card h3 {
+      margin-top: 0;
+      color: #2a5298;
+    }
+
+    /* =========================================
+       第 4 題：手機版排版（視窗 <= 600px 改為一欄）
+       ========================================= */
+    @media (max-width: 600px) {
+      .card-container {
+        grid-template-columns: 1fr; /* 視窗小於等於 600px 時改為單欄 */
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 第 1 題：頁首 -->
+  <header>
+    <h1>年度設計與網頁技術論壇</h1>
+    <p>HTML & CSS 綜合切版與響應式設計展示</p>
+  </header>
+
+  <main>
+    <!-- 第 1 題：活動場次表 -->
+    <section>
+      <h2>活動場次表</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>時間</th>
+            <th>議程主題</th>
+            <th>講者</th>
+            <th>地點</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>09:30 - 10:30</td>
+            <td>現代 CSS 漸層與色彩系統設計</td>
+            <td>林小華</td>
+            <td>第一會議室</td>
+          </tr>
+          <tr>
+            <td>10:45 - 12:00</td>
+            <td>Flexbox 與 Grid 響應式版面實戰</td>
+            <td>陳大明</td>
+            <td>第一會議室</td>
+          </tr>
+          <tr>
+            <td>13:30 - 15:00</td>
+            <td>微互動動畫與高效能轉場技巧</td>
+            <td>張美玲</td>
+            <td>第二會議室</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 第 2、3、4 題：三欄互動作品展示卡片 -->
+    <section>
+      <h2>精選作品展示</h2>
+      <div class="card-container">
+        <div class="card">
+          <h3>作品一：企業形象官網</h3>
+          <p>採用簡潔的網格系統與漸層視覺，提升品牌識別度與跨裝置閱讀體驗。</p>
+        </div>
+        <div class="card">
+          <h3>作品二：互動式數據儀表板</h3>
+          <p>結合卡片式模組化設計與流暢的懸停回饋效果，讓資訊層級一目了然。</p>
+        </div>
+        <div class="card">
+          <h3>作品三：行動優先電商平台</h3>
+          <p>針對 375px 手機螢幕與 1024px 桌機螢幕進行斷點最佳化，確保流暢購物流程。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+</body>
+</html>
